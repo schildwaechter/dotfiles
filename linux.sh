@@ -237,34 +237,33 @@ install_packages_arch() {
   require_non_root_target
 
   pacman -Syu --needed --noconfirm \
-    zsh \
-    ttf-meslo-nerd-font \
+    zsh ttf-meslo-nerd-font \
     ghostty neovim tree-sitter-cli wl-clipboard \
-    python-pip python-lxml \
+    python-pip python-lxml qmk \
     gopls bash-language-server shellcheck \
     lua-language-server python-lsp-server markdownlint-cli2 \
     yaml-language-server yad uv httpie dos2unix go air \
     texlive-bin texlive-latex texlive-latexrecommended texlive-latexextra \
     texlive-fontsrecommended texlive-binextra texlive-fontsextra \
     texlive-langgerman texlive-langenglish texlive-langeuropean \
-    texlive-plaingeneric \
+    texlive-plaingeneric android-tools \
     htop gparted tmux screen gdu bottom jq bat fzf \
     inkscape gimp darktable scribus qpdf simple-scan \
     polkit-gnome seahorse gnome-keyring \
-    docker docker-compose docker-buildx \
+    podman podman-docker podman-compose qemu-img qemu-base \
     opentofu kubectl krew kubectx fluxcd argocd kind \
     spotify-launcher nextcloud-client \
-    vlc vlc-plugins-all ffmpeg
+    vlc vlc-plugins-all ffmpeg obs-studio
 
   section "Enabling services"
   systemctl enable --now docker.service
   su - "$TARGET_USER" -c 'systemctl --user enable --now gcr-ssh-agent.socket' || true
   su - "$TARGET_USER" -c 'systemctl --user enable --now ssh-agent.service' || true
 
-  section "Adding ${TARGET_USER} to docker group"
-  usermod -aG docker "$TARGET_USER"
+  echo 'unqualified-search-registries = ["docker.io"]' | sudo tee /etc/containers/registries.conf.d/10-unqualified-search-registries.conf
+  systemctl --user enable --now podman.socket
+  sudo touch /etc/containers/nodocker
 
-  echo "Note: group membership changes require a logout/login to take effect."
 }
 
 install_packages() {

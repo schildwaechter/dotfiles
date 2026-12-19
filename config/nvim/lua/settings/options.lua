@@ -33,7 +33,7 @@ vim.opt.list = true -- Show following invisible characters (default: false)
 vim.opt.listchars = { tab = "▸ ", trail = "￮", nbsp = "‿" }
 -- vim.opt.listchars = { tab = '▸␣', trail = '￮', nbsp = '‿', eol = '¬' }
 
-vim.opt.colorcolumn = { 80, 120, 180 }
+vim.o.colorcolumn = "80,120,180"
 
 vim.opt.splitright = true -- split to the right
 vim.opt.splitbelow = true -- split down
